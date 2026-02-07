@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="form-card">
+    <h2>{{ form_title }}</h2>
+    <form method="post">
+      <label>
+        Item name
+        <input type="text" name="name" value="{{ item.name if item else '' }}" required>
+      </label>
+      <label>
+        Quantity
+        <input type="number" name="quantity" min="0" value="{{ item.quantity if item else 0 }}" required>
+      </label>
+      <label>
+        Location
+        <input type="text" name="location" value="{{ item.location if item else '' }}" required>
+      </label>
+      <label>
+        SKU
+        <input type="text" name="sku" value="{{ item.sku if item else '' }}" required>
+      </label>
+      <label>
+        Notes
+        <textarea name="notes" rows="4">{{ item.notes if item else '' }}</textarea>
+      </label>
+      <div class="form-actions">
+        <a href="{{ url_for('index') }}" class="ghost-button">Cancel</a>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
